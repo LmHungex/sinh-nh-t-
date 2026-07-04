@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng sinh nhật em trai của anh Lê Minh Hiếu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #171933;
+    --navy-deep: #10112a;
+    --gold: #F4C95D;
+    --gold-dim: #b99b45;
+    --rose: #FF6F91;
+    --cream: #FFF6E9;
+    --mint: #7FE0C0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:radial-gradient(ellipse at 50% -10%, #2a2c56 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    font-family:'Be Vietnam Pro', sans-serif;
+    color:var(--cream);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- Stars ---------- */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .star{position:absolute;background:var(--cream);border-radius:50%;opacity:.6;animation:twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
+
+  /* ---------- Balloons ---------- */
+  #balloons{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+  .balloon{
+    position:absolute;
+    bottom:-160px;
+    width:56px;height:70px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:rise linear infinite;
+    opacity:.9;
+  }
+  .balloon::after{
+    content:'';
+    position:absolute;
+    left:50%;bottom:-42px;
+    width:1px;height:42px;
+    background:rgba(255,246,233,.35);
+    transform:translateX(-50%);
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(-4deg);}
+    50%{transform:translateY(-55vh) translateX(24px) rotate(4deg);}
+    100%{transform:translateY(-112vh) translateX(-16px) rotate(-4deg);}
+  }
+
+  /* ---------- Layout ---------- */
+  main{
+    position:relative;z-index:2;
+    max-width:640px;
+    margin:0 auto;
+    padding:64px 24px 80px;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 18px;
+  }
+
+  .age-badge{
+    display:inline-flex;
+    align-items:baseline;
+    gap:6px;
+    background:rgba(244,201,93,.1);
+    border:1px solid rgba(244,201,93,.35);
+    border-radius:30px;
+    padding:8px 20px;
+    margin:0 0 22px;
+  }
+  .age-badge .num{
+    font-size:26px;
+    font-weight:900;
+    color:var(--gold);
+    line-height:1;
+  }
+  .age-badge .label{
+    font-size:13px;
+    color:rgba(255,246,233,.75);
+  }
+  .dob{
+    font-size:13px;
+    color:rgba(255,246,233,.45);
+    margin:-10px 0 44px;
+  }
+
+  #nameInput{
+    background:transparent;
+    border:none;
+    border-bottom:2px dashed rgba(244,201,93,.45);
+    color:var(--gold);
+    font-family:'Be Vietnam Pro', sans-serif;
+    font-weight:900;
+    font-size:inherit;
+    text-align:center;
+    width:auto;
+    min-width:2ch;
+    max-width:100%;
+    padding:0 4px 2px;
+    outline:none;
+  }
+  #nameInput::placeholder{color:rgba(244,201,93,.55);}
+  #nameInput:focus{border-bottom-color:var(--gold);}
+
+  h1{
+    font-size:clamp(34px, 7vw, 56px);
+    line-height:1.15;
+    font-weight:900;
+    margin:0 0 14px;
+    color:var(--cream);
+  }
+  h1 span.hl{color:var(--rose);}
+
+  .subtitle{
+    font-size:17px;
+    line-height:1.7;
+    color:rgba(255,246,233,.72);
+    max-width:440px;
+    margin:0 auto 48px;
+  }
+
+  /* ---------- Cake ---------- */
+  .cake-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    margin:0 auto 20px;
+  }
+  #cakeSvg{width:260px;height:auto;}
+  .flame{
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation:flicker 1.4s ease-in-out infinite;
+    cursor:pointer;
+  }
+  .flame.out{animation:none;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  @keyframes flicker{
+    0%,100%{transform:scaleY(1) rotate(0deg);}
+    25%{transform:scaleY(1.08) rotate(-3deg);}
+    50%{transform:scaleY(0.94) rotate(2deg);}
+    75%{transform:scaleY(1.05) rotate(-1deg);}
+  }
+
+  .hint{
+    font-size:14px;
+    color:rgba(255,246,233,.55);
+    margin:6px 0 40px;
+  }
+  .hint strong{color:var(--gold);font-weight:600;}
+
+  #wishReveal{
+    max-width:440px;
+    margin:0 auto 40px;
+    padding:22px 26px;
+    background:rgba(255,246,233,.06);
+    border:1px solid rgba(244,201,93,.28);
+    border-radius:16px;
+    font-size:16px;
+    line-height:1.75;
+    color:var(--cream);
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity .5s ease, max-height .5s ease, margin .5s ease, padding .5s ease;
+  }
+  #wishReveal.show{
+    opacity:1;
+    max-height:300px;
+    margin:0 auto 40px;
+    padding:22px 26px;
+  }
+  #wishReveal .signature{
+    display:block;
+    margin-top:10px;
+    font-weight:700;
+    color:var(--rose);
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  button.cta{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    padding:13px 26px;
+    border-radius:30px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  button.cta:active{transform:scale(.96);}
+  .cta.primary{background:var(--rose);color:#fff;}
+  .cta.primary:hover{opacity:.9;}
+  .cta.ghost{background:transparent;color:var(--gold);border-color:rgba(244,201,93,.5);}
+  .cta.ghost:hover{background:rgba(244,201,93,.08);}
+
+  footer{
+    position:relative;z-index:2;
+    text-align:center;
+    padding:0 24px 40px;
+    font-size:12.5px;
+    color:rgba(255,246,233,.35);
+  }
+
+  #confettiCanvas{
+    position:fixed;inset:0;
+    z-index:5;
+    pointer-events:none;
+  }
+
+  @media (max-width:420px){
+    main{padding:48px 18px 64px;}
+    #cakeSvg{width:210px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .balloon, .flame, .star{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="balloons"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<main>
+  <p class="eyebrow">Ước điều gì đó đi</p>
+  <h1>
+    Chúc mừng sinh nhật<br>
+    <span class="hl"><input id="nameInput" type="text" placeholder="bạn thân mến" maxlength="24" size="12" value="Lê Minh Hiếu"></span>!
+  </h1>
+  <div class="age-badge"><span class="num">15</span><span class="label">tuổi</span></div>
+  <p class="dob">Sinh ngày 05/07/2011</p>
+  <p class="subtitle">Chúc Hiếu tuổi 15 thật nhiều niềm vui, học thật giỏi, luôn khoẻ mạnh và gặt hái được thật nhiều điều tốt đẹp trong năm mới. Thổi nến đi (nhấn vào ngọn lửa)</p>
+
+  <div class="cake-wrap">
+    <svg id="cakeSvg" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="130" cy="222" rx="92" ry="12" fill="#000" opacity="0.25"/>
+      <rect x="46" y="150" width="168" height="62" rx="10" fill="#FF6F91"/>
+      <rect x="46" y="150" width="168" height="14" rx="7" fill="#ffb3c4"/>
+      <rect x="58" y="118" width="144" height="42" rx="9" fill="#F4C95D"/>
+      <rect x="58" y="118" width="144" height="12" rx="6" fill="#ffdd94"/>
+      <rect x="72" y="92" width="116" height="34" rx="8" fill="#FF6F91"/>
+      <rect x="72" y="92" width="116" height="10" rx="5" fill="#ffb3c4"/>
+      <circle cx="80" cy="150" r="4" fill="#FFF6E9"/>
+      <circle cx="102" cy="160" r="4" fill="#7FE0C0"/>
+      <circle cx="126" cy="150" r="4" fill="#FFF6E9"/>
+      <circle cx="150" cy="160" r="4" fill="#7FE0C0"/>
+      <circle cx="174" cy="150" r="4" fill="#FFF6E9"/>
+      <circle cx="196" cy="160" r="4" fill="#7FE0C0"/>
+
+      <g class="candle-group" data-idx="0">
+        <rect x="94" y="66" width="8" height="28" fill="#FFF6E9"/>
+        <g transform="translate(98,66)">
+          <g class="flame">
+            <path d="M0 0 C 6 -10, 6 -20, 0 -28 C -6 -20, -6 -10, 0 0 Z" fill="#F4C95D"/>
+            <path d="M0 -4 C 3 -10, 3 -16, 0 -20 C -3 -16, -3 -10, 0 -4 Z" fill="#FF6F91"/>
+          </g>
+        </g>
+      </g>
+      <g class="candle-group" data-idx="1">
+        <rect x="126" y="58" width="8" height="36" fill="#FFF6E9"/>
+        <g transform="translate(130,58)">
+          <g class="flame">
+            <path d="M0 0 C 6 -10, 6 -20, 0 -28 C -6 -20, -6 -10, 0 0 Z" fill="#F4C95D"/>
+            <path d="M0 -4 C 3 -10, 3 -16, 0 -20 C -3 -16, -3 -10, 0 -4 Z" fill="#FF6F91"/>
+          </g>
+        </g>
+      </g>
+      <g class="candle-group" data-idx="2">
+        <rect x="158" y="66" width="8" height="28" fill="#FFF6E9"/>
+        <g transform="translate(162,66)">
+          <g class="flame">
+            <path d="M0 0 C 6 -10, 6 -20, 0 -28 C -6 -20, -6 -10, 0 0 Z" fill="#F4C95D"/>
+            <path d="M0 -4 C 3 -10, 3 -16, 0 -20 C -3 -16, -3 -10, 0 -4 Z" fill="#FF6F91"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="hint">Đã thổi tắt <strong><span id="outCount">0</span>/3</strong> ngọn nến</p>
+
+  <div id="wishReveal">
+    Điều ước của <span id="wishName">Lê Minh Hiếu</span> đã được gửi đi cùng làn khói nến. Chúc tuổi 15 thật rực rỡ, tự tin và tràn đầy những điều bất ngờ tốt lành.
+    <span class="signature">— Gửi những lời chúc tốt đẹp nhất</span>
+  </div>
+
+  <div class="actions">
+    <button class="cta primary" id="confettiBtn">Bung pháo giấy tung tóe</button>
+    <button class="cta ghost" id="resetBtn">Thắp lại nến đi </button>
+  </div>
+</main>
+
+<footer>Chúc mừng sinh nhật Hiếu nha :>>>>></footer>
+
+<script>
+(function(){
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2+1;
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*70+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    starsEl.appendChild(s);
+  }
+
+  // Balloons
+  const balloonColors = ['#FF6F91','#F4C95D','#7FE0C0','#9A8CFF'];
+  const balloonsEl = document.getElementById('balloons');
+  for(let i=0;i<8;i++){
+    const b = document.createElement('div');
+    b.className='balloon';
+    b.style.left = (Math.random()*94)+'%';
+    b.style.background = balloonColors[i % balloonColors.length];
+    b.style.animationDuration = (14+Math.random()*10)+'s';
+    b.style.animationDelay = (Math.random()*10)+'s';
+    balloonsEl.appendChild(b);
+  }
+
+  // Name binding
+  const nameInput = document.getElementById('nameInput');
+  const wishName = document.getElementById('wishName');
+  nameInput.addEventListener('input', ()=>{
+    wishName.textContent = nameInput.value.trim() || 'bạn';
+  });
+  wishName.textContent = nameInput.value.trim() || 'bạn';
+
+  // Candles
+  const flames = Array.from(document.querySelectorAll('.flame'));
+  const outCountEl = document.getElementById('outCount');
+  const wishReveal = document.getElementById('wishReveal');
+  let outCount = 0;
+
+  function updateCount(){
+    outCountEl.textContent = outCount;
+    if(outCount === flames.length){
+      wishReveal.classList.add('show');
+      burstConfetti(70);
+    } else {
+      wishReveal.classList.remove('show');
+    }
+  }
+
+  flames.forEach(f=>{
+    f.addEventListener('click', ()=>{
+      if(!f.classList.contains('out')){
+        f.classList.add('out');
+        outCount++;
+        updateCount();
+      }
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    flames.forEach(f=>f.classList.remove('out'));
+    outCount = 0;
+    updateCount();
+  });
+
+  // Confetti
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();
+  window.addEventListener('resize', resize);
+
+  let particles = [];
+  const confettiColors = ['#FF6F91','#F4C95D','#7FE0C0','#9A8CFF','#FFF6E9'];
+
+  function burstConfetti(count){
+    for(let i=0;i<count;i++){
+      particles.push({
+        x: canvas.width/2 + (Math.random()-0.5)*160,
+        y: canvas.height*0.35,
+        vx: (Math.random()-0.5)*8,
+        vy: Math.random()*-6-2,
+        size: Math.random()*7+4,
+        color: confettiColors[Math.floor(Math.random()*confettiColors.length)],
+        rot: Math.random()*Math.PI,
+        vrot: (Math.random()-0.5)*0.3,
+        life: 0
+      });
+    }
+    if(!animating){animating=true;requestAnimationFrame(animate);}
+  }
+
+  let animating = false;
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.vy += 0.18;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      p.life++;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    particles = particles.filter(p=>p.y < canvas.height+40 && p.life < 400);
+    if(particles.length>0){
+      requestAnimationFrame(animate);
+    } else {
+      animating = false;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+
+  document.getElementById('confettiBtn').addEventListener('click', ()=>burstConfetti(90));
+})();
+</script>
+
+</body>
+</html>
